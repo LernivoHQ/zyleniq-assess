@@ -6,9 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const fileName = document.getElementById("file-name");
     const message = document.getElementById("form-message");
 
-    // Display selected PDF
     pdfInput.addEventListener("change", () => {
-
         const file = pdfInput.files[0];
 
         if (!file) {
@@ -23,27 +21,18 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
-
         fileName.textContent = `${file.name} (${sizeMB} MB)`;
-
     });
 
-    // Handle assessment form
     form.addEventListener("submit", (event) => {
-
         event.preventDefault();
 
         message.textContent = "";
 
         const file = pdfInput.files[0];
 
-        if (!file) {
-            message.textContent = "Please upload a PDF first.";
-            return;
-        }
-
-        if (file.type !== "application/pdf") {
-            message.textContent = "Please select a valid PDF.";
+        if (!file || file.type !== "application/pdf") {
+            message.textContent = "Please upload a valid PDF.";
             return;
         }
 
@@ -75,26 +64,43 @@ document.addEventListener("DOMContentLoaded", () => {
             type: document.getElementById("type").value,
             quantity: Number(document.getElementById("quantity").value),
             marks: Number(document.getElementById("marks").value),
-            questionTypes: questionTypes,
+            questionTypes,
             instructions: document.getElementById("instructions").value,
             createdAt: new Date().toISOString()
         };
 
-        // Save assessment settings in browser storage
+        if (
+            !assessment.subject ||
+            !assessment.grade ||
+            !assessment.difficulty ||
+            !assessment.type
+        ) {
+            message.textContent = "Please complete all assessment details.";
+            return;
+        }
+
+        if (
+            !Number.isInteger(assessment.quantity) ||
+            assessment.quantity < 1 ||
+            assessment.quantity > 50 ||
+            !Number.isInteger(assessment.marks) ||
+            assessment.marks < 1 ||
+            assessment.marks > 100
+        ) {
+            message.textContent = "Check your question and mark limits.";
+            return;
+        }
+
         try {
             localStorage.setItem(
                 "zyleniq_current_assessment",
                 JSON.stringify(assessment)
             );
 
-            message.textContent =
-                "Assessment settings saved successfully!";
+            window.location.href = "preview.html";
 
         } catch (error) {
-            message.textContent =
-                "Could not save your settings in this browser.";
+            message.textContent = "Could not save your settings.";
         }
-
     });
-
 });
