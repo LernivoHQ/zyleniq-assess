@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Assessment | Zyleniq Assess</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="create.css">
+</head>
+
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>Zyleniq<span>.</span></h2>
+                <p>ASSESS</p>
+            </div>
+
+            <nav>
+                <a href="index.html">Dashboard</a>
+                <a class="active" href="create.html">Create assessment</a>
+                <a href="#">My assessments</a>
+                <a href="#">Question bank</a>
+                <a href="#">Analytics</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="#">Settings</a>
+                <p>YOUR TEACHING SPACE</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h1>Create assessment</h1>
+                    <p>Build a new exam or worksheet for your students.</p>
+                </div>
+            </header>
+
+            <form id="assessment-form">
+
+                <section class="form-section">
+                    <h2>1. Source material</h2>
+                    <p>Upload the chapter or learning material you want to use.</p>
+
+                    <label class="upload-area" for="pdf-file">
+                        <span class="upload-icon">↑</span>
+                        <strong>Upload your PDF</strong>
+                        <span>Click to select a PDF file</span>
+                        <input type="file" id="pdf-file" accept=".pdf">
+                    </label>
+
+                    <p id="file-name">No file selected</p>
+                </section>
+
+                <section class="form-section">
+                    <h2>2. Assessment details</h2>
+
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="subject">Subject</label>
+                            <select id="subject" required>
+                                <option value="">Select subject</option>
+                                <option>Mathematics</option>
+                                <option>Physics</option>
+                                <option>Chemistry</option>
+                                <option>Biology</option>
+                                <option>History</option>
+                                <option>English</option>
+                                <option>Greek</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="grade">Student level</label>
+                            <select id="grade" required>
+                                <option value="">Select level</option>
+                                <option>Primary school</option>
+                                <option>Middle school</option>
+                                <option>High school</option>
+                                <option>University</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="difficulty">Difficulty</label>
+                            <select id="difficulty" required>
+                                <option value="">Select difficulty</option>
+                                <option>Easy</option>
+                                <option>Medium</option>
+                                <option>Hard</option>
+                                <option>Mixed</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="type">Assessment type</label>
+                            <select id="type" required>
+                                <option value="">Select type</option>
+                                <option>Exam</option>
+                                <option>Worksheet</option>
+                                <option>Quiz</option>
+                                <option>Homework</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="form-section">
+                    <h2>3. Question settings</h2>
+
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="quantity">Number of questions</label>
+                            <input type="number" id="quantity" min="1" max="50" value="10" required>
+                        </div>
+
+                        <div class="field">
+                            <label for="marks">Total marks</label>
+                            <input type="number" id="marks" min="1" max="100" value="20" required>
+                        </div>
+                    </div>
+
+                    <label class="checkbox-option">
+                        <input type="checkbox" id="multiple-choice" checked>
+                        Multiple choice
+                    </label>
+
+                    <label class="checkbox-option">
+                        <input type="checkbox" id="true-false">
+                        True or false
+                    </label>
+
+                    <label class="checkbox-option">
+                        <input type="checkbox" id="short-answer" checked>
+                        Short answer
+                    </label>
+
+                    <label class="checkbox-option">
+                        <input type="checkbox" id="long-answer">
+                        Extended response
+                    </label>
+                </section>
+
+                <section class="form-section">
+                    <h2>4. Additional instructions</h2>
+                    <textarea id="instructions" placeholder="Tell the AI what to focus on, which topics to include, or anything else important..."></textarea>
+                </section>
+
+                <button class="primary-button generate-button" type="submit">
+                    Generate assessment →
+                </button>
+
+                <p id="form-message"></p>
+
+            </form>
+        </main>
+    </div>
+
+    <script src="create.js"></script>
+</body>
+</html>
