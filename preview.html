@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Preview | Zyleniq Assess</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="preview.css">
+</head>
+
+<body>
+    <div class="app">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>Zyleniq<span>.</span></h2>
+                <p>ASSESS</p>
+            </div>
+
+            <nav>
+                <a href="index.html">Dashboard</a>
+                <a href="create.html">Create assessment</a>
+                <a class="active" href="preview.html">Assessment preview</a>
+                <a href="#">My assessments</a>
+                <a href="#">Question bank</a>
+                <a href="#">Analytics</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="#">Settings</a>
+                <p>YOUR TEACHING SPACE</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Assessment preview</h1>
+                    <p>Review your assessment configuration.</p>
+                </div>
+            </header>
+
+            <section class="preview-card">
+
+                <div class="preview-heading">
+                    <div>
+                        <span class="status-label">DRAFT</span>
+                        <h2 id="preview-subject">Assessment</h2>
+                        <p id="preview-file">Source material</p>
+                    </div>
+                </div>
+
+                <div class="preview-details">
+                    <div>
+                        <span>Student level</span>
+                        <strong id="preview-grade">-</strong>
+                    </div>
+
+                    <div>
+                        <span>Difficulty</span>
+                        <strong id="preview-difficulty">-</strong>
+                    </div>
+
+                    <div>
+                        <span>Assessment type</span>
+                        <strong id="preview-type">-</strong>
+                    </div>
+
+                    <div>
+                        <span>Questions</span>
+                        <strong id="preview-quantity">-</strong>
+                    </div>
+
+                    <div>
+                        <span>Total marks</span>
+                        <strong id="preview-marks">-</strong>
+                    </div>
+                </div>
+
+                <div class="preview-section">
+                    <h3>Question types</h3>
+                    <div id="preview-question-types"></div>
+                </div>
+
+                <div class="preview-section">
+                    <h3>Additional instructions</h3>
+                    <p id="preview-instructions">No additional instructions.</p>
+                </div>
+
+                <div class="preview-warning">
+                    AI generation is not connected yet. This page currently displays your saved settings.
+                </div>
+
+                <div class="preview-actions">
+                    <a href="create.html" class="secondary-link">Edit settings</a>
+                    <button class="primary-button" id="generate-button">
+                        Generate questions
+                    </button>
+                </div>
+
+                <p id="preview-message"></p>
+
+            </section>
+
+        </main>
+    </div>
+
+    <script src="preview.js"></script>
+</body>
+</html>
